@@ -53,6 +53,19 @@
 
 
 
+  /* ---------- skip the tree growth ---------- */
+  var skip = document.getElementById('tree-skip');
+  if (skip) {
+    skip.addEventListener('click', function () {
+      if (typeof window.__drawAt === 'function') {
+        window.__drawAt((window.__treeEnd || 14400) + 400);
+      }
+      var l = document.getElementById('tree-load');
+      if (l) { l.classList.add('done'); l.setAttribute('aria-hidden', 'true'); }
+      skip.disabled = true;
+    });
+  }
+
   /* ---------- contact form: builds a prefilled WhatsApp / email message ---------- */
   var form = document.getElementById('contact-form');
   if (form) {
@@ -139,4 +152,21 @@
       }
     }, 4000);
   }
+})();
+
+
+/* page cards: slide in from the left as they arrive */
+(function () {
+  var groups = document.querySelectorAll('.cards');
+  if (!groups.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  Array.prototype.forEach.call(groups, function (g) {
+    g.classList.add('cards-ready');
+    Array.prototype.forEach.call(g.children, function (c) { io.observe(c); });
+  });
 })();
