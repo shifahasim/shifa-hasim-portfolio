@@ -693,3 +693,64 @@ body{ padding-top:var(--nav-h); }
     break-after:page; page-break-after:always; overflow:hidden !important; }
   .page:last-child{ break-after:auto; page-break-after:auto; }
 }
+
+/* ---------- cover: no tree, a spoken introduction ---------- */
+.p1v6 #tree{ display:none !important; }
+.p1v6 .intro-big{ position:absolute; left:12mm; right:12mm; top:96mm; max-width:150mm; }
+.p1v6 .intro-big p{ margin:0 0 3.6mm; font-family:'Fraunces',Georgia,serif; font-weight:300;
+  font-size:15.5pt; line-height:1.42; color:#F2E7EE; letter-spacing:-.005em; }
+.p1v6 .intro-big p:last-child{ margin-bottom:0; color:#E7D6E2; }
+.p1v6 .intro-big em{ font-style:italic; color:#F7B9D8; }
+
+/* ---------- rounded controls, like his ---------- */
+.c6-btn, .cform-send, .p1v6 a.circle, .chips span, .nav-strip a, .soc, .cform input, .cform textarea, .menu a{ border-radius:100px; }
+.hcard, .wbar{ border-radius:18px; }
+.cform input, .cform textarea{ border-radius:14px; }
+.soc{ border-radius:50%; }
+.p1v6 a.circle{ border-radius:50%; }
+
+/* ---------- smoother: only transform and opacity move ---------- */
+.page, .hcard, .wbar, .c6-btn, .cform-send, .chips span, .nav-strip a, .soc, .menu a{ -webkit-tap-highlight-color:transparent; }
+.hcard, .wbar{ will-change:transform; }
+.hcard:hover, .wbar:hover{ transform:translateY(-2px); }
+@media (max-width:860px){
+  .p1v6 .intro-big{ position:static; margin:26px 0 0; max-width:none; }
+  .p1v6 .intro-big p{ font-size:19px; line-height:1.45; margin-bottom:14px; }
+}
+
+/* ---------- cover: no tree, a spoken introduction ---------- */
+.p1v6 #tree{ display:none !important; }
+.p1v6 .intro-big{ position:absolute; left:12mm; right:12mm; top:96mm; max-width:150mm; }
+.p1v6 .intro-big p{ margin:0 0 3.6mm; font-family:'Fraunces',Georgia,serif; font-weight:300;
+  font-size:15.5pt; line-height:1.42; color:#F2E7EE; letter-spacing:-.005em; }
+.p1v6 .intro-big p:last-child{ margin-bottom:0; color:#E7D6E2; }
+.p1v6 .intro-big em{ font-style:italic; color:#F7B9D8; }
+
+/* ---------- rounded controls, like his ---------- */
+.c6-btn, .cform-send, .p1v6 a.circle, .chips span, .nav-strip a, .soc, .cform input, .cform textarea, .menu a{ border-radius:100px; }
+.hcard, .wbar{ border-radius:18px; }
+.cform input, .cform textarea{ border-radius:14px; }
+.soc{ border-radius:50%; }
+.p1v6 a.circle{ border-radius:50%; }
+
+/* ---------- smoother: only transform and opacity move ---------- */
+.page, .hcard, .wbar, .c6-btn, .cform-send, .chips span, .nav-strip a, .soc, .menu a{ -webkit-tap-highlight-color:transparent; }
+.hcard, .wbar{ will-change:transform; }
+.hcard:hover, .wbar:hover{ transform:translateY(-2px); }
+@media (max-width:860px){
+  .p1v6 .intro-big{ position:static; margin:26px 0 0; max-width:none; }
+  .p1v6 .intro-big p{ font-size:19px; line-height:1.45; margin-bottom:14px; }
+}
+
+/* mobile cover: force a clean order with the introduction under the name */
+@media (max-width:860px){
+  .p1v6{ display:flex !important; flex-direction:column !important; }
+  .p1v6 .top-l{ order:1 !important; }
+  .p1v6 .kicker{ order:2 !important; }
+  .p1v6 .display{ order:3 !important; }
+  .p1v6 .intro-big{ order:4 !important; position:static !important; transform:none !important;
+    width:auto !important; max-width:none !important; margin:20px 18px 0 !important; padding:0 !important; }
+  .p1v6 .intro-big p{ font-size:18px !important; line-height:1.46 !important; margin-bottom:14px !important; }
+  .p1v6 .stats{ order:5 !important; }
+  .p1v6 .foot{ order:6 !important; }
+}
