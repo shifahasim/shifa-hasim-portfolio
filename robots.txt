@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shifahasim.github.io/shifa-hasim-portfolio/sitemap.xml
